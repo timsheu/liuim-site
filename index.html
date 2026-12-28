@@ -4,67 +4,104 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#5F8149">
   <title>柳音：隱私權政策與支援</title>
   <!-- 隱私權政策的內容必須與 app 內的 liuim/Models/PrivacyPolicy.swift 相同，修改時兩處同步。 -->
   <style>
-    :root { --sand: #F5EFE3; --line: #E8E0CF; --ink: #2A2A24; --soft: #6B6557; --moss: #3F5C32; --wood: #7A5A30; }
-    @media (prefers-color-scheme: dark) {
-      :root { --sand: #1B1E18; --line: #32372D; --ink: #F1ECE0; --soft: #B5AE9E; --moss: #A9C78E; --wood: #D4B686; }
+    :root {
+      --sand: #F5EFE3; --paper: #FFFCF6; --line: #E8E0CF; --ink: #2A2A24; --soft: #6B6557; --moss: #3F5C32; --wood: #7A5A30;
+      --top: #5F8149; --deep: #3F5C32; --ripple: #C3D8AF; --leaf: #FFFCF6;
     }
-    body { margin: 0; background: var(--sand); color: var(--ink); font: 1.0625rem/1.75 -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; }
-    main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --sand: #1B1E18; --paper: #262A22; --line: #3A4034; --ink: #F1ECE0; --soft: #B5AE9E; --moss: #A9C78E; --wood: #D4B686;
+        --top: #3B5230; --deep: #26361F; --ripple: #7F9A6B; --leaf: #E4E6D6;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--sand); color: var(--ink); font: 1.0625rem/1.8 -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; }
     h1, h2, h3 { line-height: 1.4; text-wrap: balance; }
-    h1 { font-size: 2rem; margin: 0; }
-    h2 { font-size: 1.5rem; margin: 3rem 0 0.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
-    h3 { font-size: 1.125rem; margin: 2rem 0 0.25rem; }
+    h1, h2 { font-family: "Songti TC", "Noto Serif TC", "PMingLiU", serif; font-weight: 700; }
     p { margin: 0 0 0.75rem; }
-    a { color: var(--moss); overflow-wrap: anywhere; }
-    .date { color: var(--wood); }
-    footer { margin-top: 3rem; color: var(--soft); font-size: 0.875rem; }
-    .todo { background: #FFE08A; color: #2A2A24; padding: 0 0.25em; font-weight: 600; }
+    a { color: var(--moss); text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; border-radius: 2px; }
+
+    /* 頁首延續 app 圖示：柳枝垂下，點出水面漣漪 */
+    header { position: relative; overflow: hidden; background: linear-gradient(var(--top), var(--deep)); color: #FFFCF6; }
+    header svg { position: absolute; top: 0; right: max(-1rem, calc(50% - 27rem)); height: 100%; width: auto; }
+    .intro { position: relative; max-width: 46rem; margin: 0 auto; padding: 4.5rem 1.5rem 6rem; }
+    .intro p { margin: 0.75rem 0 0; font-size: 1.125rem; }
+    h1 { font-size: clamp(2.75rem, 9vw, 3.75rem); letter-spacing: 0.12em; line-height: 1.2; margin: 0; }
+
+    main { position: relative; max-width: 46rem; margin: -2.5rem auto 0; padding: 0 1rem; }
+    section { background: var(--paper); border-radius: 14px; box-shadow: 0 6px 24px rgb(90 74 42 / 0.1); padding: clamp(1.75rem, 6vw, 3rem) clamp(1.25rem, 6vw, 3.25rem); margin-bottom: 1.5rem; }
+    h2 { font-size: 1.75rem; margin: 0; }
+    .date { color: var(--wood); font-size: 0.9375rem; margin: 0.25rem 0 0; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+    h3 { font-size: 1.125rem; color: var(--moss); margin: 1.75rem 0 0.375rem; }
+    #support h2 { margin-bottom: 0.75rem; }
+    section p:last-child { margin-bottom: 0; }
+    footer { max-width: 46rem; margin: 0 auto; padding: 1rem 1.5rem 3.5rem; color: var(--soft); font-size: 0.875rem; }
+    @media (max-width: 34rem) { header svg { right: -4.5rem; } .intro { padding: 4rem 1.5rem 5.5rem; } }
+    @media print { header { background: none; color: inherit; } header svg { display: none; } .intro { padding: 0 1rem 3rem; } section { box-shadow: none; } }
   </style>
 </head>
 <body>
-  <main>
-    <h1>柳音</h1>
-    <p>修行日課與健康提醒的計時器。所有功能都免費。</p>
+  <header>
+    <svg viewBox="40 0 944 1000" aria-hidden="true">
+        <ellipse cx="512" cy="816" rx="450" ry="126" fill="none" stroke="var(--ripple)" stroke-width="7" opacity="0.28"/>
+        <ellipse cx="512" cy="816" rx="300" ry="84" fill="none" stroke="var(--ripple)" stroke-width="9" opacity="0.55"/>
+        <ellipse cx="512" cy="816" rx="150" ry="42" fill="none" stroke="var(--ripple)" stroke-width="11"/>
+        <path d="M690 -30 C690 160 540 330 512 640" fill="none" stroke="var(--leaf)" stroke-width="14" stroke-linecap="round"/>
+        <path transform="translate(674.2 82.9) rotate(50)" fill="var(--leaf)" d="M0 0 C41.4 66.0 10.5 186.0 -10.8 300 C-50.5 198.0 -63.0 84.0 0 0Z"/>
+        <path transform="translate(635.4 198.6) rotate(-40)" fill="var(--leaf)" d="M0 0 C69.7 63.8 81.3 179.8 10.4 290 C6.1 191.4 -48.8 81.2 0 0Z"/>
+        <path transform="translate(591.7 311.6) rotate(42)" fill="var(--leaf)" d="M0 0 C42.4 61.6 12.9 173.6 -10.1 280 C-48.6 184.8 -62.5 78.4 0 0Z"/>
+        <path transform="translate(549.5 438.8) rotate(-36)" fill="var(--leaf)" d="M0 0 C67.8 55.0 76.5 155.0 9.0 250 C2.3 165.0 -49.8 70.0 0 0Z"/>
+        <path transform="translate(514.0 610.0) rotate(-3)" fill="var(--leaf)" d="M0 0 C54.9 45.3 62.2 127.7 7.4 206 C2.3 136.0 -40.1 57.7 0 0Z"/>
+    </svg>
+    <div class="intro">
+      <h1>柳音</h1>
+      <p>陪伴您日日精進，<br>也提醒您照顧身體。<br>所有功能免費。</p>
+    </div>
+  </header>
 
+  <main>
     <section id="privacy">
       <h2>隱私權政策</h2>
-      <p class="date">生效日期：2026 年 12 月 27 日</p>
-      <h3>資料只存在你的裝置</h3>
-      <p>你建立的日課、提醒、計時器與所有紀錄，只存在你的裝置上。柳音不會把這些資料傳給開發者，也不需要註冊帳號。</p>
-      <p>柳音沒有使用分析工具、廣告或第三方 SDK，也不會追蹤你。</p>
-      <h3>匯出與備份的檔案</h3>
-      <p>你可以把日課紀錄匯出成 CSV 檔，或把全部資料備份成一個檔案。檔案存放在哪裡、分享給誰，由你決定。</p>
-      <p>這些檔案沒有加密，拿到檔案的人可以看到內容，請存放在安全的地方。</p>
+      <p class="date">生效日期：2026 年 12 月 28 日</p>
+      <h3>資料只留在您的裝置上</h3>
+      <p>您建立的日課、提醒、計時器與所有紀錄，都只存在您的裝置上，不會傳給開發者，也無須註冊帳號。</p>
+      <p>柳音沒有廣告、分析工具或第三方 SDK，也不會追蹤您。</p>
+      <h3>匯出和備份的檔案</h3>
+      <p>您可以將日課紀錄匯出成 CSV 檔，或將全部資料備份成一個檔案。存放與分享皆由您自行決定。</p>
+      <p>檔案未加密，請妥善保管。</p>
       <h3>裝置備份</h3>
-      <p>如果你開啟 iCloud 備份，或以電腦備份裝置，備份內容可能包含柳音的資料。這些備份由你的 Apple 帳號與裝置設定控制，開發者無法取得。</p>
+      <p>若您開啟 iCloud 備份，或以電腦備份裝置，其中可能包含柳音的資料。這些備份由您的 Apple 帳號與裝置設定管理，開發者無法取得。</p>
       <h3>贊助</h3>
-      <p>贊助透過 App Store 付款，由 Apple 收款。開發者不會取得你的付款卡號等付款資料，柳音也不會保存贊助紀錄。</p>
+      <p>贊助透過 App Store 付款，由 Apple 收款。開發者看不到您的卡號等付款資料，柳音也不會保存贊助紀錄。</p>
       <h3>Apple 提供的統計</h3>
-      <p>Apple 會向開發者提供下載量、銷售額等統計。如果你在裝置的「設定」中同意與 App 開發者分享資料，Apple 也會提供當機報告與使用統計。這些資料由 Apple 收集，不包含你的日課、計時器與紀錄。</p>
-      <h3>保存與刪除</h3>
-      <p>資料會一直保存在裝置上，直到你刪除。你可以在 app 內刪除日課、計時器與個別紀錄；刪除 app 時，裝置上的柳音資料會一併刪除。</p>
-      <p>已經匯出或備份的檔案，以及裝置備份中的資料，須由你另外刪除。</p>
-      <h3>以電子郵件聯絡</h3>
-      <p>如果你寫信給開發者，信件內容與你的寄件地址只用於回覆你，不會用於其他用途，也不會提供給他人。你可以隨時來信要求刪除往來信件。</p>
+      <p>Apple 會提供開發者下載量、銷售額等統計。若您在裝置的「設定」中同意與 App 開發者分享資料，Apple 也會提供當機報告與使用統計。這些資料由 Apple 收集，不包含您的日課、計時器與紀錄。</p>
+      <h3>保存和刪除</h3>
+      <p>資料會留在裝置上，直到您刪除為止。您可以在柳音中刪除日課、計時器與個別紀錄。刪除柳音時，裝置上的柳音資料會一併刪除；如需保留紀錄，請先備份。</p>
+      <p>已匯出或備份的檔案，以及裝置備份中的資料，須由您自行刪除。</p>
+      <h3>寫信給開發者</h3>
+      <p>您來信的內容與信箱僅用於回覆，不作其他用途，也不會提供給他人。如需刪除往來信件，請來信告知。</p>
       <h3>政策變更</h3>
-      <p>柳音日後若改變資料的處理方式，會先更新本政策與生效日期，再發布新版本。</p>
+      <p>若柳音處理資料的方式有所改變，會先更新本政策與生效日期，再推出新版本。</p>
       <h3>聯絡方式</h3>
-      <p>對本政策有疑問，請寫信到 <a href="mailto:liuim.app@gmail.com">liuim.app@gmail.com</a>。</p>
+      <p>如對本政策有任何疑問，歡迎來信 <a href="mailto:liuim.app@gmail.com">liuim.app@gmail.com</a>。</p>
     </section>
 
     <section id="support">
       <h2>支援與聯絡</h2>
-      <p>使用上有問題、發現錯誤或有建議，請寫信到 <a href="mailto:liuim.app@gmail.com">liuim.app@gmail.com</a>。來信時附上裝置型號、iOS 版本與柳音的版本，有助於找出原因。</p>
-      <p>柳音的版本可在「日課」分頁左上角的「關於柳音」查看。</p>
+      <p>使用上如有問題或建議，歡迎來信 <a href="mailto:liuim.app@gmail.com">liuim.app@gmail.com</a>。來信請附上裝置型號、系統版本與柳音版本，以便釐清原因。</p>
+      <p>柳音的版本可於「日課」左上角的「關於柳音」查詢。</p>
     </section>
 
-    <footer>
-      <p>本網頁網址：<span class="todo">待填</span></p>
-      <p>本網頁不使用 Cookie、追蹤或分析工具，也不載入外部資源。網頁存放於 GitHub Pages，GitHub 可能基於安全理由記錄造訪者的 IP 位址。</p>
-    </footer>
   </main>
+
+  <footer>
+    <p>本網頁網址：<a href="https://timsheu.github.io/liuim-site/">https://timsheu.github.io/liuim-site/</a></p>
+    <p>本網頁不使用 Cookie、追蹤或分析工具，也不載入外部資源。網頁存放於 GitHub Pages，GitHub 可能基於安全理由記錄造訪者的 IP 位址。</p>
+  </footer>
 </body>
 </html>
